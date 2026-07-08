@@ -71,15 +71,21 @@ def effective_config(request: Request):
     # Read query parameters (highest priority)
     query = request.query_params
 
-    if "set-port" in query:
-        final_config["port"] = int(query["set-port"])
+    if "port" in query:
+    final_config["port"] = int(query["port"])
 
-    if "set-workers" in query:
-        final_config["workers"] = int(query["set-workers"])
+    if "workers" in query:
+        final_config["workers"] = int(query["workers"])
 
-    if "set-debug" in query:
-        final_config["debug"] = to_bool(query["set-debug"])
+    if "debug" in query:
+        final_config["debug"] = to_bool(query["debug"])
 
+    if "log_level" in query:
+        
+        final_config["log_level"] = query["log_level"]
+
+if "api_key" in query:
+    final_config["api_key"] = query["api_key"]
     if "set-log_level" in query:
         final_config["log_level"] = query["set-log_level"]
 
